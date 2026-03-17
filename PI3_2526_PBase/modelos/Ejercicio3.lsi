@@ -1,0 +1,31 @@
+head section
+
+Integer getNumElementos()
+Integer getTamElemento(Integer i)
+Integer getNumContenedores()
+Integer getTamContenedor(Integer j)
+Boolean getNoPuedeUbicarse(Integer i, Integer j)
+
+
+
+Integer n= getNumElementos()
+Integer m= getNumContenedores()
+
+goal section 
+max sum(y[j], j in 0 .. m)
+
+constraints section 
+//1. La suma de tamaños de elemento no puede superar el tamaño máximo del contenedor
+sum(getTamElemento(i) x[i,j], i in 0 .. n) - getTamContenedor(j) y[j] = 0, j in 0 .. m
+
+//2. Para cada elemento,se puede ubicar como máximo en un contenedor
+sum(x[i,j], j in 0 .. m) <=1, i in 0 .. n
+
+//3. Para cada elemento y para cada contenedor, sólo se puede ubicar en caso de que esté permitido acorde a sus tipos
+x[i,j]=0, i in 0 .. n, j in 0 .. m | getNoPuedeUbicarse(i,j)
+
+
+
+bin
+x[i,j], i in 0 .. n, j in 0 .. m
+y[j], j in 0 .. m

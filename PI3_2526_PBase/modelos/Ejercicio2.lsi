@@ -1,0 +1,36 @@
+head section
+Integer getNumProductos() // n
+Integer getNumComponentes() // m
+Integer getTiempoProdTotal() // A
+Integer getTiempoElabTotal() // B
+Double getPrecioProd(Integer i) //v[i]
+Integer getUnidsSemanaProd(Integer i) //m[i]
+
+Integer getTiempoProdProd(Integer i)
+Integer getTiempoElabProd(Integer i)
+
+
+Integer n= getNumProductos()
+Integer m= getNumComponentes()
+Integer B= getTiempoElabTotal()
+Integer A= getTiempoProdTotal()
+
+
+goal section
+//maximizar ingresos totales
+max sum(getPrecioProd(i) x[i], i in 0 .. n)
+
+constraints section
+
+// 1. No se puede superar el tiempo total de elaboración manual B
+sum(getTiempoElabProd(i) x[i], i in 0 .. n) <= B
+
+//2. No se puede superar el tiempo total de producción A
+sum(getTiempoProdProd(i) x[i], i in 0 .. n) <= A
+
+//3. Para cada producto i, no se puede superar el número de unidades que se pueden producir en una semana m[i]
+x[i] <= getUnidsSemanaProd(i), i in 0 .. n
+
+
+int
+x[i], i in 0 .. n

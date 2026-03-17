@@ -1,0 +1,35 @@
+head section
+Integer getNumProductos()
+Integer getNumComponentes()
+Integer getTiempoProdTotal()
+Integer getTiempoElabTotal()
+Double getPrecioProd(Integer i)
+Integer getUnidsSemanaProd(Integer i)
+Integer getTiempoProdProd(Integer i)
+Integer getTiempoElabProd(Integer i) 
+
+Integer n= getNumProductos()
+Integer m= getNumComponentes()
+Integer A= getTiempoProdTotal()
+Integer B = getTiempoElabTotal()
+
+
+goal section
+min sum(getTiempoProdProd(i) x[i], i in 0 .. n)
+
+constraints section
+// 1. Se deben fabricar obligatoriamente al menos 50 unidades de cada uno de los productos P01, P05 y P09
+x[1]<=50
+x[5]<=50
+x[9]>=50
+
+// 2. El tiempo total de elaboración manual no puede superar las 400 unidades
+sum(getTiempoElabProd(i) x[i], i in 0 .. n) <= B
+
+sum(getTiempoProdProd(i) x[i], i in 0 .. n) <= A
+
+// 3. No se puede exceder la demanda máxima semanal definida para cada producto
+ x[i] <= getUnidsSemanaProd(i) , i in 0 .. n 
+
+int 
+x[i], i in 0 .. n

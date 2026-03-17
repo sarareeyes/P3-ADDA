@@ -1,0 +1,33 @@
+head section 
+
+Integer getNumCandidatos()
+Integer getNumCualidades()
+Integer getPresupuestoMax()
+Double getSueldoMin(Integer i)
+Integer getValoracion(Integer i)
+Boolean getSonIncompatibles(Integer i, Integer j)
+Boolean getTieneCualidad(Integer i, Integer j)
+
+Integer n= getNumCandidatos()
+Integer m= getNumCualidades()
+Integer S= getPresupuestoMax()
+
+goal section
+// Minimizar la suma total de los sueldos de los candidatos contratados
+min sum(getSueldoMin(i) x[i], i in 0 .. n )
+
+constraints section
+// 1.debe alcanzar una valoración total sumada de al menos 20 puntos entre todos los elegidos.
+sum(getValoracion(i) x[i], i in 0 .. n) >= 20 
+
+// 2. Deben cubrirse todas las cualidades deseadas (A, B, C, D, E)
+sum(x[i], i in 0 .. n | getTieneCualidad(i, j)) >= 1, j in 0 .. m
+
+// 3. Mantener las incompatibilidades originales
+x[i] + x[j] <=1, i in 0 .. n, j in 0 .. n | getSonIncompatibles(i,j) && (i>j)
+
+// 4. No se puede superar el presupuesto maximo
+sum(getSueldoMin(i) x[i], i in 0 .. n) <= S
+
+bin
+x[i], i in 0 .. n

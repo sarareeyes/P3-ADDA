@@ -1,0 +1,31 @@
+head section
+Integer getNumCandidatos()
+Integer getNumCualidades()
+Integer getPresupuestoMax()
+Double getSueldoMin(Integer i)
+Integer getValoracion(Integer i)
+Boolean getTieneCualidad(Integer i, Integer j)
+Boolean getSonIncompatibles(Integer i, Integer j)
+
+Integer n = getNumCandidatos()
+Integer m = getNumCualidades()
+Integer S = getPresupuestoMax()
+
+
+goal section
+max sum(getValoracion(i) x[i], i in 0 .. n)
+
+constraints section
+// 1. Cubrir cada cualidad j con al menos un candidato
+sum(x[i], i in 0 .. n | getTieneCualidad(i, j)) >= 1, j in 0 .. m
+
+// 2. No superar el presupuesto máximo
+sum(getSueldoMin(i) x[i], i in 0 .. n) <= S
+
+// 3. Si i y k son incompatibles, solo uno puede ser elegido
+
+x[i] + x[j] <= 1, i in 0 .. n, j in 0 .. n  | getSonIncompatibles(i, j) && j>i
+
+bin
+x[i], i in 0 .. n
+

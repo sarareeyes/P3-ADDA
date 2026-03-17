@@ -1,0 +1,30 @@
+head section
+
+Integer getNumCandidatos()
+Integer getNumCualidades()
+Integer getPresupuestoMax()
+Integer getValoracion(Integer i)
+Double getSueldoMin(Integer i)
+Boolean getTieneCualidad(Integer i, Integer j)
+Boolean getSonIncompatibles(Integer i, Integer j) //no se considera
+
+Integer n= getNumCandidatos()
+Integer m= getNumCualidades()
+
+goal section
+// minimizar nº de empleados contratan
+min sum(x[i], i in 0 .. n)
+ 
+constraints section
+// 1. Cubrir todas las cualidades
+sum(x[i], i in 0 .. n | getTieneCualidad(i,j)) >=1 , j in 0 .. m
+
+// 2. Suma de sueldos no supere presupuesto 
+sum(getSueldoMin(i) x[i], i in 0 .. n) <= getPresupuestoMax() 
+
+// 3. Suma valoraciones > 49
+sum(getValoracion(i) x[i], i in 0 .. n) > 49
+
+
+bin
+x[i] , i in 0 .. n
